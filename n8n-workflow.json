@@ -1,0 +1,855 @@
+{
+  "name": "daily Email Builder",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 16 * * 1-6"
+            }
+          ]
+        }
+      },
+      "id": "80590664-26db-490a-9031-ed8ab4f41893",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        112
+      ],
+      "notesInFlow": true,
+      "notes": "Scheduled Monday-Saturday"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://us14.api.mailchimp.com/3.0/campaigns",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_MAILCHIMP_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Code3').item.json }}",
+        "options": {}
+      },
+      "id": "9d0b926f-5495-4c71-9261-f6a1bc86ea46",
+      "name": "HTTP Request2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        272,
+        1168
+      ],
+      "notesInFlow": true,
+      "notes": "Create Mailchimp Campaign "
+    },
+    {
+      "parameters": {
+        "html": "<!doctype html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n    <head>\n    \t<!-- NAME: SUBTLE -->\n        <!--[if gte mso 15]>\n\t\t<xml>\n\t\t\t<o:OfficeDocumentSettings>\n\t\t\t<o:AllowPNG/>\n\t\t\t<o:PixelsPerInch>96</o:PixelsPerInch>\n\t\t\t</o:OfficeDocumentSettings>\n\t\t</xml>\n\t\t<![endif]-->\n\t\t<meta charset=\"UTF-8\">\n        <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\t\t<title>*|MC:SUBJECT|*</title>\n        \n    <style type=\"text/css\">\n\t\tp{\n\t\t\tmargin:10px 0;\n\t\t\tpadding:0;\n\t\t}\n\t\ttable{\n\t\t\tborder-collapse:collapse;\n\t\t}\n\t\th1,h2,h3,h4,h5,h6{\n\t\t\tdisplay:block;\n\t\t\tmargin:0;\n\t\t\tpadding:0;\n\t\t}\n\t\timg, a img {\n            border: 0;\n            height: auto; \n            width: auto; \n            max-height: 250px; \n            max-width: 250px; \n            outline: none;\n            text-decoration: none;\n            display: inline-block;\n            vertical-align: bottom;\n            object-fit: contain; \n        }\n\t\tbody,#bodyTable,#bodyCell{\n\t\t\theight:100%;\n\t\t\tmargin:0;\n\t\t\tpadding:0;\n\t\t\twidth:100%;\n\t\t}\n\t\t.mcnPreviewText{\n\t\t\tdisplay:none !important;\n\t\t}\n\t\t#outlook a{\n\t\t\tpadding:0;\n\t\t}\n\t\timg{\n\t\t\t-ms-interpolation-mode:bicubic;\n\t\t}\n\t\ttable{\n\t\t\tmso-table-lspace:0pt;\n\t\t\tmso-table-rspace:0pt;\n\t\t}\n\t\t.ReadMsgBody{\n\t\t\twidth:100%;\n\t\t}\n\t\t.ExternalClass{\n\t\t\twidth:100%;\n\t\t}\n\t\tp,a,li,td,blockquote{\n\t\t\tmso-line-height-rule:exactly;\n\t\t}\n\t\ta[href^=tel],a[href^=sms]{\n\t\t\tcolor:inherit;\n\t\t\tcursor:default;\n\t\t\ttext-decoration:none;\n\t\t}\n\t\tp,a,li,td,body,table,blockquote{\n\t\t\t-ms-text-size-adjust:100%;\n\t\t\t-webkit-text-size-adjust:100%;\n\t\t}\n\t\t.ExternalClass,.ExternalClass p,.ExternalClass td,.ExternalClass div,.ExternalClass span,.ExternalClass font{\n\t\t\tline-height:100%;\n\t\t}\n\t\ta[x-apple-data-detectors]{\n\t\t\tcolor:inherit !important;\n\t\t\ttext-decoration:none !important;\n\t\t\tfont-size:inherit !important;\n\t\t\tfont-family:inherit !important;\n\t\t\tfont-weight:inherit !important;\n\t\t\tline-height:inherit !important;\n\t\t}\n\t\ta.mcnButton{\n\t\t\tdisplay:block;\n\t\t}\n\t\t.mcnImage,.mcnRetinaImage{\n\t\t\tvertical-align:bottom;\n\t\t}\n\t\t.mcnTextContent{\n\t\t\tword-break:break-word;\n\t\t}\n\t\t.mcnTextContent img{\n\t\t\theight:auto !important;\n\t\t}\n\t\t.mcnDividerBlock{\n\t\t\ttable-layout:fixed !important;\n\t\t}\n\t/*\n\t@tab Page\n\t@section background style\n\t@tip Set the background color and top border for your email. You may want to choose colors that match your company's branding.\n\t*/\n\t\tbody,#bodyTable{\n\t\t\t/*@editable*/background-color:#FAFAFA;\n\t\t}\n\t/*\n\t@tab Page\n\t@section background style\n\t@tip Set the background color and top border for your email. You may want to choose colors that match your company's branding.\n\t*/\n\t\t#bodyCell{\n\t\t\t/*@editable*/border-top:1px none ;\n\t\t}\n\t/*\n\t@tab Page\n\t@section email border\n\t@tip Set the border for your email.\n\t*/\n\t\t#templateContainer{\n\t\t\t/*@editable*/border:1px solid #DDDDDD;\n\t\t}\n\t/*\n\t@tab Page\n\t@section heading 1\n\t@tip Set the styling for all first-level headings in your emails. These should be the largest of your headings.\n\t@style heading 1\n\t*/\n\t\th1{\n\t\t\t/*@editable*/color:#232f3e !important;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:40px;\n\t\t\t/*@editable*/font-style:normal;\n\t\t\t/*@editable*/font-weight:bold;\n\t\t\t/*@editable*/line-height:125%;\n\t\t\t/*@editable*/letter-spacing:-1px;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Page\n\t@section heading 2\n\t@tip Set the styling for all second-level headings in your emails.\n\t@style heading 2\n\t*/\n\t\th2{\n\t\t\t/*@editable*/color:#232f3e !important;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:26px;\n\t\t\t/*@editable*/font-style:normal;\n\t\t\t/*@editable*/font-weight:bold;\n\t\t\t/*@editable*/line-height:125%;\n\t\t\t/*@editable*/letter-spacing:-.75px;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Page\n\t@section heading 3\n\t@tip Set the styling for all third-level headings in your emails.\n\t@style heading 3\n\t*/\n\t\th3{\n\t\t\t/*@editable*/color:#232f3e !important;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:18px;\n\t\t\t/*@editable*/font-style:normal;\n\t\t\t/*@editable*/font-weight:bold;\n\t\t\t/*@editable*/line-height:125%;\n\t\t\t/*@editable*/letter-spacing:-.5px;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Page\n\t@section heading 4\n\t@tip Set the styling for all fourth-level headings in your emails. These should be the smallest of your headings.\n\t@style heading 4\n\t*/\n\t\th4{\n\t\t\t/*@editable*/color:#808080 !important;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:16px;\n\t\t\t/*@editable*/font-style:normal;\n\t\t\t/*@editable*/font-weight:bold;\n\t\t\t/*@editable*/line-height:125%;\n\t\t\t/*@editable*/letter-spacing:normal;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Preheader\n\t@section preheader style\n\t@tip Set the background color and borders for your email's preheader area.\n\t*/\n\t\t#templatePreheader{\n\t\t\t/*@editable*/background-color:#FFFFFF;\n\t\t\t/*@editable*/border-top:0;\n\t\t\t/*@editable*/border-bottom:0;\n\t\t}\n\t/*\n\t@tab Preheader\n\t@section preheader text\n\t@tip Set the styling for your email's preheader text. Choose a size and color that is easy to read.\n\t*/\n\t\t.preheaderContainer .mcnTextContent,.preheaderContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#AAAAAA;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:11px;\n\t\t\t/*@editable*/line-height:125%;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Preheader\n\t@section preheader link\n\t@tip Set the styling for your email's header links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.preheaderContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t/*\n\t@tab Header\n\t@section header style\n\t@tip Set the background color and borders for your email's header area.\n\t*/\n\t\t#templateHeader{\n\t\t\t/*@editable*/background-color:#f2f2f2;\n\t\t\t/*@editable*/background-image:none;\n\t\t\t/*@editable*/background-repeat:no-repeat;\n\t\t\t/*@editable*/background-position:center;\n\t\t\t/*@editable*/background-size:cover;\n\t\t\t/*@editable*/border-top:0;\n\t\t\t/*@editable*/border-bottom:1px solid #E6E6E6;\n\t\t}\n\t/*\n\t@tab Header\n\t@section header text\n\t@tip Set the styling for your email's header text. Choose a size and color that is easy to read.\n\t*/\n\t\t.headerContainer .mcnTextContent,.headerContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:18px;\n\t\t\t/*@editable*/line-height:150%;\n\t\t\t/*@editable*/text-align:center;\n\t\t}\n\t/*\n\t@tab Header\n\t@section header link\n\t@tip Set the styling for your email's header links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.headerContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#6DC6DD;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t/*\n\t@tab Upper Body\n\t@section upper body style\n\t@tip Set the background color and borders for your email's upper body area.\n\t*/\n\t\t#templateUpperBody{\n\t\t\t/*@editable*/background-color:#FFFFFF;\n\t\t\t/*@editable*/border-top:0;\n\t\t\t/*@editable*/border-bottom:1px solid #E6E6E6;\n\t\t}\n\t/*\n\t@tab Upper Body\n\t@section upper body text\n\t@tip Set the styling for your email's upper body text. Choose a size and color that is easy to read.\n\t*/\n\t\t.upperBodyContainer .mcnTextContent,.upperBodyContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:18px;\n\t\t\t/*@editable*/line-height:150%;\n\t\t\t/*@editable*/text-align:center;\n\t\t}\n\t/*\n\t@tab Upper Body\n\t@section upper body link\n\t@tip Set the styling for your email's upper body links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.upperBodyContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#DC143C;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t/*\n\t@tab Columns\n\t@section column style\n\t@tip Set the background color and borders for your email's columns area.\n\t*/\n\t\t#templateColumns{\n\t\t\t/*@editable*/background-color:#FFFFFF;\n\t\t\t/*@editable*/border-top:0;\n\t\t\t/*@editable*/border-bottom:0;\n\t\t}\n\t/*\n\t@tab Columns\n\t@section left column text\n\t@tip Set the styling for your email's left column text. Choose a size and color that is easy to read.\n\t*/\n\t\t.leftColumnContainer .mcnTextContent,.leftColumnContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:16px;\n\t\t\t/*@editable*/line-height:150%;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Columns\n\t@section left column link\n\t@tip Set the styling for your email's left column links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.leftColumnContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#ff9900;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t/*\n\t@tab Columns\n\t@section right column text\n\t@tip Set the styling for your email's right column text. Choose a size and color that is easy to read.\n\t*/\n\t\t.rightColumnContainer .mcnTextContent,.rightColumnContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:16px;\n\t\t\t/*@editable*/line-height:150%;\n\t\t\t/*@editable*/text-align:left;\n\t\t}\n\t/*\n\t@tab Columns\n\t@section right column link\n\t@tip Set the styling for your email's right column links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.rightColumnContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#ff9900;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t/*\n\t@tab Lower Body\n\t@section lower body style\n\t@tip Set the background color and borders for your email's lower body area.\n\t*/\n\t\t#templateLowerBody{\n\t\t\t/*@editable*/background-color:#FFFFFF;\n\t\t\t/*@editable*/border-top:0;\n\t\t\t/*@editable*/border-bottom:1px solid #E6E6E6;\n\t\t}\n\t/*\n\t@tab Lower Body\n\t@section lower body text\n\t@tip Set the styling for your email's lower body text. Choose a size and color that is easy to read.\n\t*/\n\t\t.lowerBodyContainer .mcnTextContent,.lowerBodyContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:18px;\n\t\t\t/*@editable*/line-height:150%;\n\t\t\t/*@editable*/text-align:center;\n\t\t}\n\t/*\n\t@tab Lower Body\n\t@section lower body link\n\t@tip Set the styling for your email's lower body links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.lowerBodyContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#DC143C;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t/*\n\t@tab Footer\n\t@section footer style\n\t@tip Set the background color and borders for your email's footer area.\n\t*/\n\t\t#templateFooter{\n\t\t\t/*@editable*/background-color:#FFFFFF;\n\t\t\t/*@editable*/border-top:0;\n\t\t\t/*@editable*/border-bottom:0;\n\t\t}\n\t/*\n\t@tab Footer\n\t@section footer text\n\t@tip Set the styling for your email's footer text. Choose a size and color that is easy to read.\n\t*/\n\t\t.footerContainer .mcnTextContent,.footerContainer .mcnTextContent p{\n\t\t\t/*@editable*/color:#AAAAAA;\n\t\t\t/*@editable*/font-family:Helvetica;\n\t\t\t/*@editable*/font-size:11px;\n\t\t\t/*@editable*/line-height:125%;\n\t\t\t/*@editable*/text-align:center;\n\t\t}\n\t/*\n\t@tab Footer\n\t@section footer link\n\t@tip Set the styling for your email's footer links. Choose a color that helps them stand out from your text.\n\t*/\n\t\t.footerContainer .mcnTextContent a{\n\t\t\t/*@editable*/color:#606060;\n\t\t\t/*@editable*/font-weight:normal;\n\t\t\t/*@editable*/text-decoration:underline;\n\t\t}\n\t@media only screen and (max-width: 480px){\n\t\tbody,table,td,p,a,li,blockquote{\n\t\t\t-webkit-text-size-adjust:none !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\tbody{\n\t\t\twidth:100% !important;\n\t\t\tmin-width:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t#templateContainer,#templatePreheader,#templateHeader,#templateUpperBody,#templateColumns,#templateLowerBody,#templateFooter{\n\t\t\tmax-width:600px !important;\n\t\t\twidth:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.columnsContainer{\n\t\t\tdisplay:block!important;\n\t\t\tmax-width:600px !important;\n\t\t\tpadding-bottom:18px !important;\n\t\t\tpadding-left:0 !important;\n\t\t\twidth:100%!important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnRetinaImage{\n\t\t\tmax-width:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImage{\n\t\t\theight:auto !important;\n\t\t\twidth:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnCartContainer,.mcnCaptionTopContent,.mcnRecContentContainer,.mcnCaptionBottomContent,.mcnTextContentContainer,.mcnBoxedTextContentContainer,.mcnImageGroupContentContainer,.mcnCaptionLeftTextContentContainer,.mcnCaptionRightTextContentContainer,.mcnCaptionLeftImageContentContainer,.mcnCaptionRightImageContentContainer,.mcnImageCardLeftTextContentContainer,.mcnImageCardRightTextContentContainer,.mcnImageCardLeftImageContentContainer,.mcnImageCardRightImageContentContainer{\n\t\t\tmax-width:100% !important;\n\t\t\twidth:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnBoxedTextContentContainer{\n\t\t\tmin-width:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImageGroupContent{\n\t\t\tpadding:9px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnCaptionLeftContentOuter .mcnTextContent,.mcnCaptionRightContentOuter .mcnTextContent{\n\t\t\tpadding-top:9px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImageCardTopImageContent,.mcnCaptionBottomContent:last-child .mcnCaptionBottomImageContent,.mcnCaptionBlockInner .mcnCaptionTopContent:last-child .mcnTextContent{\n\t\t\tpadding-top:18px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImageCardBottomImageContent{\n\t\t\tpadding-bottom:9px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImageGroupBlockInner{\n\t\t\tpadding-top:0 !important;\n\t\t\tpadding-bottom:0 !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImageGroupBlockOuter{\n\t\t\tpadding-top:9px !important;\n\t\t\tpadding-bottom:9px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnTextContent,.mcnBoxedTextContentColumn{\n\t\t\tpadding-right:18px !important;\n\t\t\tpadding-left:18px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcnImageCardLeftImageContent,.mcnImageCardRightImageContent{\n\t\t\tpadding-right:18px !important;\n\t\t\tpadding-bottom:0 !important;\n\t\t\tpadding-left:18px !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t\t.mcpreview-image-uploader{\n\t\t\tdisplay:none !important;\n\t\t\twidth:100% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section heading 1\n\t@tip Make the first-level headings larger in size for better readability on small screens.\n\t*/\n\t\th1{\n\t\t\t/*@editable*/font-size:24px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section heading 2\n\t@tip Make the second-level headings larger in size for better readability on small screens.\n\t*/\n\t\th2{\n\t\t\t/*@editable*/font-size:20px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section heading 3\n\t@tip Make the third-level headings larger in size for better readability on small screens.\n\t*/\n\t\th3{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section heading 4\n\t@tip Make the fourth-level headings larger in size for better readability on small screens.\n\t*/\n\t\th4{\n\t\t\t/*@editable*/font-size:16px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Boxed Text\n\t@tip Make the boxed text larger in size for better readability on small screens. We recommend a font size of at least 16px.\n\t*/\n\t\t.mcnBoxedTextContentContainer .mcnTextContent,.mcnBoxedTextContentContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Preheader Visibility\n\t@tip Set the visibility of the email's preheader on small screens. You can hide it to save space.\n\t*/\n\t\t#templatePreheader{\n\t\t\t/*@editable*/display:block !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Preheader Text\n\t@tip Make the preheader text larger in size for better readability on small screens.\n\t*/\n\t\t.preheaderContainer .mcnTextContent,.preheaderContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:14px !important;\n\t\t\t/*@editable*/line-height:115% !important;\n\t\t\t/*@editable*/text-align:left !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Header Text\n\t@tip Make the header text larger in size for better readability on small screens.\n\t*/\n\t\t.headerContainer .mcnTextContent,.headerContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t\t/*@editable*/text-align:center !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Upper Body Text\n\t@tip Make the upper body text larger in size for better readability on small screens. We recommend a font size of at least 16px.\n\t*/\n\t\t.upperBodyContainer .mcnTextContent,.upperBodyContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t\t/*@editable*/text-align:left !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Left Column Text\n\t@tip Make the left column text larger in size for better readability on small screens. We recommend a font size of at least 16px.\n\t*/\n\t\t.leftColumnContainer .mcnTextContent,.leftColumnContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t\t/*@editable*/text-align:left !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Right Column Text\n\t@tip Make the right column text larger in size for better readability on small screens. We recommend a font size of at least 16px.\n\t*/\n\t\t.rightColumnContainer .mcnTextContent,.rightColumnContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t\t/*@editable*/text-align:left !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section Lower Body Text\n\t@tip Make the lower body text larger in size for better readability on small screens. We recommend a font size of at least 16px.\n\t*/\n\t\t.lowerBodyContainer .mcnTextContent,.lowerBodyContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:18px !important;\n\t\t\t/*@editable*/line-height:125% !important;\n\t\t\t/*@editable*/text-align:left !important;\n\t\t}\n\n}\t@media only screen and (max-width: 480px){\n\t/*\n\t@tab Mobile Styles\n\t@section footer text\n\t@tip Make the body content text larger in size for better readability on small screens.\n\t*/\n\t\t.footerContainer .mcnTextContent,.footerContainer .mcnTextContent p{\n\t\t\t/*@editable*/font-size:14px !important;\n\t\t\t/*@editable*/line-height:115% !important;\n\t\t\t/*@editable*/text-align:center !important;\n\t\t}\n\n}</style></head>\n    <body leftmargin=\"0\" marginwidth=\"0\" topmargin=\"0\" marginheight=\"0\" offset=\"0\">\n        <!--*|IF:MC_PREVIEW_TEXT|*-->\n        <!--[if !gte mso 9]><!----><span class=\"mcnPreviewText\" style=\"display:none; font-size:0px; line-height:0px; max-height:0px; max-width:0px; opacity:0; overflow:hidden; visibility:hidden; mso-hide:all;\">*|MC_PREVIEW_TEXT|*</span><!--<![endif]-->\n        <!--*|END:IF|*-->\n        <center>\n            <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" height=\"100%\" width=\"100%\" id=\"bodyTable\">\n                <tr>\n                    <td align=\"center\" valign=\"top\" id=\"bodyCell\">\n                        <!-- BEGIN TEMPLATE // -->\n                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templateContainer\" style=\"border-top:0 !important;\">\n                            <tr>\n                                <td align=\"center\" valign=\"top\">\n                                    <!-- BEGIN PREHEADER // -->\n                                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templatePreheader\">\n                                        <tr>\n                                        \t<td valign=\"top\" class=\"preheaderContainer\" style=\"padding-top:9px; padding-bottom:9px\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"599\" style=\"width:599px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px; text-align: center;\">\n                        \n                            <a href=\"*|ARCHIVE|*\" target=\"_blank\">View this email in your browser</a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                        </tr>\n                                    </table>\n                                    <!-- // END PREHEADER -->\n                                </td>\n                            </tr>\n                            <tr>\n                                <td align=\"center\" valign=\"top\">\n                                    <!-- BEGIN HEADER // -->\n                                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templateHeader\">\n                                        <tr>\n                                            <td valign=\"top\" class=\"headerContainer\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 40px 18px 0px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width:100%;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                <a href=\"https://bid.702auctions.com\" target=\"_blank\">\n                                        <img align=\"center\" alt=\"\" src=\"https://mcusercontent.com/a9d79731d4c43179f9906e00b/images/bbd2b165-ca7a-ed9d-e381-0f6b1288e4c8.png\" width=\"563.9999389648438\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                   </a> \n                                 </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 40px 18px 0px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width:100%;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                        </tr>\n                                    </table>\n                                    <!-- // END HEADER -->\n                                </td>\n                            </tr>\n\t\t\t\t\t\t\t<tr>\n                                <td align=\"center\" valign=\"top\">\n                                    <!-- BEGIN UPPER BODY // -->\n                                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templateUpperBody\">\n                                        <tr>\n                                            <td valign=\"top\" class=\"upperBodyContainer\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"599\" style=\"width:599px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding-top:0; padding-right:18px; padding-bottom:9px; padding-left:18px;\">\n                        \n                            <h1 class=\"null\" style=\"text-align: center;\">\n    <a href=\"https://bid.702auctions.com\" target=\"_blank\" style=\"color: inherit; text-decoration: none; font-weight: bold;\">TODAYS TRENDING ITEMS</a>\n</h1>\n&nbsp;\n\n<h3 class=\"null\" style=\"text-align: center;\"><span style=\"color:#232f3e\">THESE AUCTIONS CLOSE TODAY STARTING AT 6:30PM</span></h3>\n\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                        </tr>\n                                    </table>\n                                    <!-- // END UPPER BODY -->\n                                </td>\n                            </tr>\n                            <tr>\n                                <td align=\"center\" valign=\"top\">\n                                    <!-- BEGIN COLUMNS // -->\n                                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templateColumns\">\n                                        <tr>\n                                            <td align=\"left\" valign=\"top\" width=\"50%\" class=\"columnsContainer\">\n                                                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"templateColumn\">\n                                                    <tr>\n                                                        <td valign=\"top\" class=\"leftColumnContainer\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width:100%;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                <a href=\"{{ $('Code1').all()[0].json.items[0].url !== undefined ? $('Code1').all()[0].json.items[0].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\">\n                                    <img align=\"center\" alt=\"\" src=\"{{ $('Code1').all()[0].json.items[0].imageUrl !== undefined ? $('Code1').all()[0].json.items[0].imageUrl : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\" width=\"263.9999694824219\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                  </a>                               \n                            </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"299\" style=\"width:299px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #808080;font-family: Georgia, Times, &quot;Times New Roman&quot;, serif;font-size: 16px;font-weight: normal;line-height: 100%;text-align: right;\">\n                        <a href=\"{{ $('Code1').all()[0].json.items[0].url !== undefined ? $('Code1').all()[0].json.items[0].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\" style=\"text-decoration: none;\">\n    <h3>{{ $('Code1').all()[0].json.items[0].title !== undefined ? $('Code1').all()[0].json.items[0].title : \"COMING SOON\" }}</h3>\n<p style=\"text-align: center;font-weight: bold; margin-bottom: 0;\">MSRP {{ $('Code1').all()[0].json.items[0].msrp !== undefined ? $('Code1').all()[0].json.items[0].msrp : \"\" }}</p>\n    </a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnButtonBlockOuter\">\n        <tr>\n            <td style=\"padding-top:0; padding-right:18px; padding-bottom:18px; padding-left:18px;\" valign=\"top\" align=\"center\" class=\"mcnButtonBlockInner\">\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonContentContainer\" style=\"border-collapse: separate !important;border-radius: 3px;background-color: #EEEEEE;\">\n                    <tbody>\n                        <tr>\n                            <td align=\"center\" valign=\"middle\" class=\"mcnButtonContent\" style=\"font-family: Arial; font-size: 16px; padding: 10px;\">\n                                <a class=\"mcnButton \" title=\"CURRENT BID:\" href=\"{{ $('Code1').all()[0].json.items[0].url !== undefined ? $('Code1').all()[0].json.items[0].url : \"https://bid.702auctions.com\" }} target=\"_blank\" style=\"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-decoration: none;color: #146EB4;\">CURRENT BID: {{ $('Code1').all()[0].json.items[0].price !== undefined ? $('Code1').all()[0].json.items[0].price : \"\" }}</a>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width:100%;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                <a href=\"{{ $('Code1').all()[0].json.items[1].url !== undefined ? $('Code1').all()[0].json.items[1].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\">\n                                    <img align=\"center\" alt=\"\" src=\"{{ $('Code1').all()[0].json.items[1].imageUrl !== undefined ? $('Code1').all()[0].json.items[1].imageUrl : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\" width=\"263.9999694824219\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                  </a>                               \n                            </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"299\" style=\"width:299px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #808080;font-family: Georgia, Times, &quot;Times New Roman&quot;, serif;font-size: 16px;font-weight: normal;line-height: 100%;text-align: right;\">\n                        <a href=\"{{ $('Code1').all()[0].json.items[1].url !== undefined ? $('Code1').all()[0].json.items[1].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\" style=\"text-decoration: none;\">\n    <h3>{{ $('Code1').all()[0].json.items[1].title !== undefined ? $('Code1').all()[0].json.items[1].title : \"COMING SOON\" }}</h3>\n<p style=\"text-align: center;font-weight: bold; margin-bottom: 0;\">MSRP {{ $('Code1').all()[0].json.items[1].msrp !== undefined ? $('Code1').all()[0].json.items[1].msrp : \"\" }}</p>\n    </a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnButtonBlockOuter\">\n        <tr>\n            <td style=\"padding-top:0; padding-right:18px; padding-bottom:18px; padding-left:18px;\" valign=\"top\" align=\"center\" class=\"mcnButtonBlockInner\">\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonContentContainer\" style=\"border-collapse: separate !important;border-radius: 3px;background-color: #EEEEEE;\">\n                    <tbody>\n                        <tr>\n                            <td align=\"center\" valign=\"middle\" class=\"mcnButtonContent\" style=\"font-family: Arial; font-size: 16px; padding: 10px;\">\n                                <a class=\"mcnButton \" title=\"CURRENT BID:\" href=\"{{ $('Code1').all()[0].json.items[1].url !== undefined ? $('Code1').all()[0].json.items[1].url : \"https://bid.702auctions.com\" }} target=\"_blank\" style=\"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-decoration: none;color: #146EB4;\">CURRENT BID: {{ $('Code1').all()[0].json.items[1].price !== undefined ? $('Code1').all()[0].json.items[1].price : \"\" }}</a>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width:100%;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                <a href=\"{{ $('Code1').all()[0].json.items[2].url !== undefined ? $('Code1').all()[0].json.items[2].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\">\n                                    <img align=\"center\" alt=\"\" src=\"{{ $('Code1').all()[0].json.items[2].imageUrl !== undefined ? $('Code1').all()[0].json.items[2].imageUrl : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\" width=\"263.9999694824219\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                  </a>                               \n                            </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"299\" style=\"width:299px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #808080;font-family: Georgia, Times, &quot;Times New Roman&quot;, serif;font-size: 16px;font-weight: normal;line-height: 100%;text-align: right;\">\n                        <a href=\"{{ $('Code1').all()[0].json.items[2].url !== undefined ? $('Code1').all()[0].json.items[2].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\" style=\"text-decoration: none;\">\n    <h3>{{ $('Code1').all()[0].json.items[2].title !== undefined ? $('Code1').all()[0].json.items[2].title : \"COMING SOON\" }}</h3>\n<p style=\"text-align: center;font-weight: bold; margin-bottom: 0;\">MSRP {{ $('Code1').all()[0].json.items[2].msrp !== undefined ? $('Code1').all()[0].json.items[2]. msrp : \"\" }}</p>\n    </a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnButtonBlockOuter\">\n        <tr>\n            <td style=\"padding-top:0; padding-right:18px; padding-bottom:18px; padding-left:18px;\" valign=\"top\" align=\"center\" class=\"mcnButtonBlockInner\">\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonContentContainer\" style=\"border-collapse: separate !important;border-radius: 3px;background-color: #EEEEEE;\">\n                    <tbody>\n                        <tr>\n                            <td align=\"center\" valign=\"middle\" class=\"mcnButtonContent\" style=\"font-family: Arial; font-size: 16px; padding: 10px;\">\n                                <a class=\"mcnButton \" title=\"CURRENT BID:\" href=\"{{ $('Code1').all()[0].json.items[2].url !== undefined ? $('Code1').all()[0].json.items[2].url : \"https://bid.702auctions.com\" }} target=\"_blank\" style=\"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-decoration: none;color: #146EB4;\">CURRENT BID: {{ $('Code1').all()[0].json.items[2].price !== undefined ? $('Code1').all()[0].json.items[2].price : \"\" }}</a>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                                    </tr>\n                                                </table>\n                                            </td>\n                                            <td align=\"left\" valign=\"top\" width=\"50%\" class=\"columnsContainer\">\n                                                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"templateColumn\">\n                                                    <tr>\n                                                        <td valign=\"top\" class=\"rightColumnContainer\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width: 100%; border-top-width: 0px; border-top-style: none; border-top-color: currentcolor;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                   <a href=\"{{ $('Code1').all()[0].json.items[3].url !== undefined ? $('Code1').all()[0].json.items[3].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\">\n                                    <img align=\"center\" alt=\"\" src=\"{{ $('Code1').all()[0].json.items[3].imageUrl !== undefined ? $('Code1').all()[0].json.items[3].imageUrl : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\" width=\"263.9999694824219\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                  </a>                               \n                            </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"299\" style=\"width:299px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #808080;font-family: Georgia, Times, &quot;Times New Roman&quot;, serif;font-size: 16px;font-weight: normal;line-height: 100%;text-align: right;\">\n                        <a href=\"{{ $('Code1').all()[0].json.items[3].url !== undefined ? $('Code1').all()[0].json.items[3].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\" style=\"text-decoration: none;\">\n    <h3>{{ $('Code1').all()[0].json.items[3].title !== undefined ? $('Code1').all()[0].json.items[3].title : \"COMING SOON\" }}</h3>\n<p style=\"text-align: center;font-weight: bold; margin-bottom: 0;\">MSRP {{ $('Code1').all()[0].json.items[3].msrp !== undefined ? $('Code1').all()[0].json.items[3].msrp : \"\" }}</p>\n    </a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnButtonBlockOuter\">\n        <tr>\n            <td style=\"padding-top:0; padding-right:18px; padding-bottom:18px; padding-left:18px;\" valign=\"top\" align=\"center\" class=\"mcnButtonBlockInner\">\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonContentContainer\" style=\"border-collapse: separate !important;border-radius: 3px;background-color: #EEEEEE;\">\n                    <tbody>\n                        <tr>\n                            <td align=\"center\" valign=\"middle\" class=\"mcnButtonContent\" style=\"font-family: Arial; font-size: 16px; padding: 10px;\">\n                                <a class=\"mcnButton \" title=\"CURRENT BID:\" href=\"{{ $('Code1').all()[0].json.items[3].url !== undefined ? $('Code1').all()[0].json.items[3].url : \"https://bid.702auctions.com\" }} target=\"_blank\" style=\"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-decoration: none;color: #146EB4;\">CURRENT BID: {{ $('Code1').all()[0].json.items[3].price !== undefined ? $('Code1').all()[0].json.items[3].price : \"\" }}</a>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width: 100%; border-top-width: 0px; border-top-style: none; border-top-color: currentcolor;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                   <a href=\"{{ $('Code1').all()[0].json.items[4].url !== undefined ? $('Code1').all()[0].json.items[4].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\">\n                                    <img align=\"center\" alt=\"\" src=\"{{ $('Code1').all()[0].json.items[4].imageUrl !== undefined ? $('Code1').all()[0].json.items[4].imageUrl : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\" width=\"263.9999694824219\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                  </a>                               \n                            </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"299\" style=\"width:299px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #808080;font-family: Georgia, Times, &quot;Times New Roman&quot;, serif;font-size: 16px;font-weight: normal;line-height: 100%;text-align: right;\">\n                        <a href=\"{{ $('Code1').all()[0].json.items[4].url !== undefined ? $('Code1').all()[0].json.items[4].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\" style=\"text-decoration: none;\">\n    <h3>{{ $('Code1').all()[0].json.items[4].title !== undefined ? $('Code1').all()[0].json.items[4].title : \"COMING SOON\" }}</h3>\n<p style=\"text-align: center;font-weight: bold; margin-bottom: 0;\">MSRP {{ $('Code1').all()[0].json.items[4].msrp !== undefined ? $('Code1').all()[0].json.items[4].msrp : \"\" }}</p>\n    </a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnButtonBlockOuter\">\n        <tr>\n            <td style=\"padding-top:0; padding-right:18px; padding-bottom:18px; padding-left:18px;\" valign=\"top\" align=\"center\" class=\"mcnButtonBlockInner\">\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonContentContainer\" style=\"border-collapse: separate !important;border-radius: 3px;background-color: #EEEEEE;\">\n                    <tbody>\n                        <tr>\n                            <td align=\"center\" valign=\"middle\" class=\"mcnButtonContent\" style=\"font-family: Arial; font-size: 16px; padding: 10px;\">\n                                <a class=\"mcnButton \" title=\"CURRENT BID:\" href=\"{{ $('Code1').all()[0].json.items[4].url !== undefined ? $('Code1').all()[0].json.items[4].url : \"https://bid.702auctions.com\" }} target=\"_blank\" style=\"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-decoration: none;color: #146EB4;\">CURRENT BID: {{ $('Code1').all()[0].json.items[4].price !== undefined ? $('Code1').all()[0].json.items[4].price : \"\" }}</a>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width: 100%; border-top-width: 0px; border-top-style: none; border-top-color: currentcolor;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnImageBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnImageBlockOuter\">\n            <tr>\n                <td valign=\"top\" style=\"padding:9px\" class=\"mcnImageBlockInner\">\n                    <table align=\"left\" width=\"100%\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnImageContentContainer\" style=\"min-width:100%;\">\n                        <tbody><tr>\n                            <td class=\"mcnImageContent\" valign=\"top\" style=\"padding-right: 9px; padding-left: 9px; padding-top: 0; padding-bottom: 0; text-align:center;\">\n                                   <a href=\"{{ $('Code1').all()[0].json.items[5].url !== undefined ? $('Code1').all()[0].json.items[5].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\">\n                                    <img align=\"center\" alt=\"\" src=\"{{ $('Code1').all()[0].json.items[5].imageUrl !== undefined ? $('Code1').all()[0].json.items[5].imageUrl : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\" width=\"263.9999694824219\" style=\"max-width:600px; padding-bottom: 0; display: inline !important; vertical-align: bottom;\" class=\"mcnImage\">\n                                  </a>                               \n                            </td>\n                        </tr>\n                    </tbody></table>\n                </td>\n            </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"299\" style=\"width:299px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #808080;font-family: Georgia, Times, &quot;Times New Roman&quot;, serif;font-size: 16px;font-weight: normal;line-height: 100%;text-align: right;\">\n                        <a href=\"{{ $('Code1').all()[0].json.items[5].url !== undefined ? $('Code1').all()[0].json.items[5].url : \"https://bid.702auctions.com\" }}\" target=\"_blank\" style=\"text-decoration: none;\">\n    <h3>{{ $('Code1').all()[0].json.items[5].title !== undefined ? $('Code1').all()[0].json.items[5].title : \"COMING SOON\" }}</h3>\n<p style=\"text-align: center;font-weight: bold; margin-bottom: 0;\">MSRP {{ $('Code1').all()[0].json.items[5].msrp !== undefined ? $('Code1').all()[0].json.items[5].msrp : \"\" }}</p>\n    </a>\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnButtonBlockOuter\">\n        <tr>\n            <td style=\"padding-top:0; padding-right:18px; padding-bottom:18px; padding-left:18px;\" valign=\"top\" align=\"center\" class=\"mcnButtonBlockInner\">\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnButtonContentContainer\" style=\"border-collapse: separate !important;border-radius: 3px;background-color: #EEEEEE;\">\n                    <tbody>\n                        <tr>\n                            <td align=\"center\" valign=\"middle\" class=\"mcnButtonContent\" style=\"font-family: Arial; font-size: 16px; padding: 10px;\">\n                                <a class=\"mcnButton \" title=\"CURRENT BID:\" href=\"{{ $('Code1').all()[0].json.items[5].url !== undefined ? $('Code1').all()[0].json.items[5].url : \"https://bid.702auctions.com\" }} target=\"_blank\" style=\"font-weight: bold;letter-spacing: normal;line-height: 100%;text-align: center;text-decoration: none;color: #146EB4;\">CURRENT BID: {{ $('Code1').all()[0].json.items[5].price !== undefined ? $('Code1').all()[0].json.items[5].price : \"\" }}</a>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                                    </tr>\n                                                </table>\n                                            </td>\n                                        </tr>\n                                    </table>\n                                    <!-- // END COLUMNS -->\n                                </td>\n                            </tr>\n                            <tr>\n                                <td align=\"center\" valign=\"top\">\n                                    <!-- BEGIN LOWER BODY // -->\n                                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templateLowerBody\">\n                                        <tr>\n                                            <td valign=\"top\" class=\"lowerBodyContainer\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 25px 18px 20px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width: 100%;border-top-width: 2px;border-top-style: solid;border-top-color: #EAEAEA;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"599\" style=\"width:599px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding: 0px 18px 9px;color: #232F3E;font-style: normal;font-weight: normal;\">\n                        \n                            <h1 class=\"null\" style=\"text-align: center;\"><strong>CURRENT LIVE AUCTIONS</strong></h1>\n\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width: 100%;border-top-width: 2px;border-top-style: none;border-top-color: #EAEAEA;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnCaptionBlock\">\n    <tbody class=\"mcnCaptionBlockOuter\">\n        <tr>\n            <td class=\"mcnCaptionBlockInner\" valign=\"top\" style=\"padding:9px;\">\n                \n\n\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnCaptionRightContentOuter\" width=\"100%\">\n    <tbody><tr>\n        <td valign=\"top\" class=\"mcnCaptionRightContentInner\" style=\"padding:0 9px ;\">\n            <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnCaptionRightImageContentContainer\" width=\"175\">\n                <tbody><tr>\n                    <td class=\"mcnCaptionRightImageContent\" align=\"left\" valign=\"top\">\n                    \n                        \n                        <a href=\"{{ $('Code').all()[0]?.json?.links !== undefined ? $('Code').all()[0].json.links : \"https://bid.702auctions.com\" }}\n\n\" title=\"\" class=\"\" target=\"_blank\">\n                        \n\n                        <img alt=\"\" src=\"{{ $('Code').all()[0]?.json?.image !== undefined ? $('Code').all()[0].json.image : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\n\" width=\"175\" style=\"max-width:1273px;\" class=\"mcnImage\">\n                        </a>\n\n                    \n                    </td>\n                </tr>\n            </tbody></table>\n            <table class=\"mcnCaptionRightTextContentContainer\" align=\"right\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"352\">\n                <tbody><tr>\n                    <td valign=\"top\" class=\"mcnTextContent\">{{ $('Code').all()[0]?.json?.title !== undefined ? $('Code').all()[0].json.title : \"MORE EVENTS COMING SOON\" }}\n</td>\n                </tr>\n            </tbody></table>\n        </td>\n    </tr>\n</tbody></table>\n\n\n\n\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnCaptionBlock\">\n    <tbody class=\"mcnCaptionBlockOuter\">\n        <tr>\n            <td class=\"mcnCaptionBlockInner\" valign=\"top\" style=\"padding:9px;\">\n                \n\n\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnCaptionRightContentOuter\" width=\"100%\">\n    <tbody><tr>\n        <td valign=\"top\" class=\"mcnCaptionRightContentInner\" style=\"padding:0 9px ;\">\n            <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnCaptionRightImageContentContainer\" width=\"175\">\n                <tbody><tr>\n                    <td class=\"mcnCaptionRightImageContent\" align=\"left\" valign=\"top\">\n                    \n                        \n                        <a href=\"{{ $('Code').all()[1]?.json?.links !== undefined ? $('Code').all()[1].json.links : \"https://bid.702auctions.com\" }}\" title=\"\" class=\"\" target=\"_blank\">\n                        \n\n                        <img alt=\"\" src=\"{{ $('Code').all()[1]?.json?.image !== undefined ? $('Code').all()[1].json.image : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\n\" width=\"175\" style=\"max-width:1273px;\" class=\"mcnImage\">\n                        </a>\n\n                    \n                    </td>\n                </tr>\n            </tbody></table>\n            <table class=\"mcnCaptionRightTextContentContainer\" align=\"right\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"352\">\n                <tbody><tr>\n                    <td valign=\"top\" class=\"mcnTextContent\">{{ $('Code').all()[1]?.json?.title !== undefined ? $('Code').all()[1].json.title : \"MORE EVENTS COMING SOON\" }}\n</td>\n                </tr>\n            </tbody></table>\n        </td>\n    </tr>\n</tbody></table>\n\n\n\n\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnCaptionBlock\">\n    <tbody class=\"mcnCaptionBlockOuter\">\n        <tr>\n            <td class=\"mcnCaptionBlockInner\" valign=\"top\" style=\"padding:9px;\">\n                \n\n\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnCaptionRightContentOuter\" width=\"100%\">\n    <tbody><tr>\n        <td valign=\"top\" class=\"mcnCaptionRightContentInner\" style=\"padding:0 9px ;\">\n            <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"mcnCaptionRightImageContentContainer\" width=\"175\">\n                <tbody><tr>\n                    <td class=\"mcnCaptionRightImageContent\" align=\"left\" valign=\"top\">\n                    \n                        \n                        <a href=\"{{ $('Code').all()[2]?.json?.links !== undefined ? $('Code').all()[2].json.links : \"https://bid.702auctions.com\" }}\" title=\"\" class=\"\" target=\"_blank\">\n                        \n\n                        <img alt=\"\" src=\"{{ $('Code').all()[2]?.json?.image !== undefined ? $('Code').all()[2].json.image : \"https://airtableimages.702auctions.com/coming_soon.png\" }}\n\" width=\"175\" style=\"max-width:1273px;\" class=\"mcnImage\">\n                        </a>\n\n                    \n                    </td>\n                </tr>\n            </tbody></table>\n            <table class=\"mcnCaptionRightTextContentContainer\" align=\"right\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"352\">\n                <tbody><tr>\n                    <td valign=\"top\" class=\"mcnTextContent\">{{ $('Code').all()[2]?.json?.title !== undefined ? $('Code').all()[2].json.title : \"MORE EVENTS COMING SOON\" }}\n</td>\n                </tr>\n            </tbody></table>\n        </td>\n    </tr>\n</tbody></table>\n\n\n\n\n            </td>\n        </tr>\n    </tbody>\n</table><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnDividerBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnDividerBlockOuter\">\n        <tr>\n            <td class=\"mcnDividerBlockInner\" style=\"min-width: 100%; padding: 9px 18px 18px;\">\n                <table class=\"mcnDividerContent\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"min-width: 100%; border-top-width: 0px; border-top-style: none; border-top-color: currentcolor;\">\n                    <tbody><tr>\n                        <td>\n                            <span></span>\n                        </td>\n                    </tr>\n                </tbody></table>\n<!--            \n                <td class=\"mcnDividerBlockInner\" style=\"padding: 18px;\">\n                <hr class=\"mcnDividerContent\" style=\"border-bottom-color:none; border-left-color:none; border-right-color:none; border-bottom-width:0; border-left-width:0; border-right-width:0; margin-top:0; margin-right:0; margin-bottom:0; margin-left:0;\" />\n-->\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                        </tr>\n                                    </table>\n                                    <!-- // END LOWER BODY -->\n                                </td>\n                            </tr>\n                            <tr>\n                                <td align=\"center\" valign=\"top\">\n                                    <!-- BEGIN FOOTER // -->\n                                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" id=\"templateFooter\">\n                                        <tr>\n                                            <td valign=\"top\" class=\"footerContainer\" style=\"padding-top:9px; padding-bottom:9px;\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" class=\"mcnTextBlock\" style=\"min-width:100%;\">\n    <tbody class=\"mcnTextBlockOuter\">\n        <tr>\n            <td valign=\"top\" class=\"mcnTextBlockInner\" style=\"padding-top:9px;\">\n              \t<!--[if mso]>\n\t\t\t\t<table align=\"left\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"100%\" style=\"width:100%;\">\n\t\t\t\t<tr>\n\t\t\t\t<![endif]-->\n\t\t\t    \n\t\t\t\t<!--[if mso]>\n\t\t\t\t<td valign=\"top\" width=\"599\" style=\"width:599px;\">\n\t\t\t\t<![endif]-->\n                <table align=\"left\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:100%; min-width:100%;\" width=\"100%\" class=\"mcnTextContentContainer\">\n                    <tbody><tr>\n                        \n                        <td valign=\"top\" class=\"mcnTextContent\" style=\"padding-top:0; padding-right:18px; padding-bottom:9px; padding-left:18px;\">\n                        \n                            <em>Copyright © *|CURRENT_YEAR|* *|LIST:COMPANY|*, All rights reserved.</em>\n<br>\n*|IFNOT:ARCHIVE_PAGE|*\n    *|LIST:DESCRIPTION|*\n    <br>\n    <br>\n    <strong>Our mailing address is:</strong>\n    <br>\n    *|HTML:LIST_ADDRESS_HTML|* *|END:IF|*\n    <br>\n    <br>\n\tWant to change how you receive these emails?<br>\n    You can <a href=\"*|UPDATE_PROFILE|*\">update your preferences</a> or <a href=\"*|UNSUB|*\">unsubscribe from this list</a>.\n    <br>\n    <br>\n    *|IF:REWARDS|* *|HTML:REWARDS|*\n*|END:IF|*\n\n                        </td>\n                    </tr>\n                </tbody></table>\n\t\t\t\t<!--[if mso]>\n\t\t\t\t</td>\n\t\t\t\t<![endif]-->\n                \n\t\t\t\t<!--[if mso]>\n\t\t\t\t</tr>\n\t\t\t\t</table>\n\t\t\t\t<![endif]-->\n            </td>\n        </tr>\n    </tbody>\n</table></td>\n                                        </tr>\n                                    </table>\n                                    <!-- // END FOOTER -->\n                                </td>\n                            </tr>\n                        </table>\n                        <!-- // END TEMPLATE -->\n                    </td>\n                </tr>\n            </table>\n        </center>\n    <script type=\"text/javascript\"  src=\"/RcM8EBMR2/dXH5vw/-Hw/ua5ONbNp6J5k/EyJvR24z/JHFZXz/0IQC0\"></script></body>\n</html>"
+      },
+      "id": "27fe26ea-958d-425c-ade0-a30cd35a534d",
+      "name": "HTML1",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Initialize an array to hold the final results\nconst finalResults = [];\n\n// Loop over input items to process each one individually\nfor (const item of $input.all()) {\n    // Extract the event ID from the HTML using the data-eventid attribute\n    const eventIdMatch = item.json.data.match(/data-eventid=\"(\\d+)\"/);\n    const eventId = eventIdMatch ? eventIdMatch[1] : 'Unknown Event ID';\n\n    // Initialize an array to hold the results for the current item\n    const itemResults = [];\n\n    // Define a regular expression to match each section\n    const sectionPattern = /<section data-listingid=\".*?\">([\\s\\S]*?)<\\/section>/g;\n\n    // Get all sections that match the pattern for the current item\n    const sections = item.json.data.match(sectionPattern);\n\n    // Loop through each matched section to extract the required fields\n    if (sections) {\n        sections.forEach(section => {\n            // Extract the URL (href from the <a> tag in the h2.title element)\n            const urlElement = section.match(/<h2 class=\"title.*?>\\s*<a href=\"(.*?)\"/s);\n            const url = urlElement ? `https://bid.702auctions.com${urlElement[1]}` : null;\n\n            // Extract the title (text inside the <h2> tag with the class title inlinebidding)\n            let titleElement = section.match(/<h2 class=\"title.*?>\\s*<a[^>]*>([\\s\\S]*?)<\\/a>/s);\n            let title = titleElement ? titleElement[1].trim().replace(/\\s+/g, ' ') : null;\n\n            // Remove the \"Lot xxxxxx - \" prefix if it exists\n            title = title ? title.replace(/Lot \\d+ -\\s*/, '') : null;\n\n            // Add \"...\" at the end of the title\n            title = title ? `${title}...` : null;\n\n            // Extract the image URL (src from the <img> tag)\n            let imageUrl = section.match(/<img.*?src=\"(.*?)\"/);\n            imageUrl = imageUrl ? imageUrl[1].replace('thumbfit', 'fullsize') : null;\n\n            // Extract the MSRP (text inside the h3.subtitle element)\n            const msrpElement = section.match(/<h3 class=\"subtitle\">\\s*<a[^>]*?>\\s*MSRP:\\s*\\$([\\d.,]+)\\s*-/s);\n            const msrp = msrpElement ? `$${msrpElement[1].trim()}` : null;\n\n            // Extract the current price (from the span with class .NumberPart)\n            const priceElement = section.match(/<span class=\"NumberPart\">(.*?)<\\/span>/);\n            const price = priceElement ? priceElement[1].trim() : null;\n\n            // Add the extracted information to the item-specific results array\n            itemResults.push({\n                url: url,\n                title: title,\n                imageUrl: imageUrl,\n                msrp: msrp,\n                price: price\n            });\n        });\n    }\n\n    // Add the event ID and its associated item results to the final results array\n    finalResults.push({\n        eventId: eventId,\n        items: itemResults\n    });\n}\n\n// Return the final results array\nreturn finalResults;\n"
+      },
+      "id": "9b5effe9-9809-4587-9647-21692bd8d737",
+      "name": "Code1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        624
+      ],
+      "notesInFlow": true,
+      "notes": "get info from each item"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.links }}",
+        "options": {}
+      },
+      "id": "97d41507-8fb1-4e93-aeb0-0285505d47df",
+      "name": "HTTP Request1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        624
+      ],
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "notes": "get auction page html"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Initialize variables to track the earliest item\nlet earliestItem = null;\nlet earliestTime = null;\n\n// Iterate over each item in the input array\nfor (const item of items) {\n  const title = item.json.title;\n\n  // Skip items with \"OFFSITE\" in the title\n  if (title.toUpperCase().includes('OFFSITE')) {\n    continue;\n  }\n\n  const endingTime = new Date(item.json.ending);\n\n  // Check if this item has the earliest ending time so far\n  if (earliestTime === null || endingTime < earliestTime) {\n    earliestTime = endingTime;\n    earliestItem = item.json;\n  }\n}\n\n// Return the earliest item if found, otherwise return a message\nif (earliestItem) {\n  return {\n    json: earliestItem\n  };\n} else {\n  return {\n    json: {\n      message: \"No auctions found without 'OFFSITE' in the title.\"\n    }\n  };\n}\n"
+      },
+      "id": "cced358a-3105-4cc3-9571-fa7eb8df2ede",
+      "name": "Code2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        624
+      ],
+      "notesInFlow": true,
+      "notes": "determine auction ending soonest without offsite"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Initialize an object to hold the result\nconst result = {};\n\n// Get the first item from the input\nconst item = $input.item;\n\n// Extract the auction_link and check for `[/Event/Details/]` part\nconst auctionLink = item.json.auction_link;\nconst linkMatch = auctionLink.match(/\\[\\/Event\\/Details\\/[^\\]]+\\]/);\n\n// Determine the title and link\nlet title = auctionLink;\nlet extractedURL = null;\n\nif (linkMatch) {\n  // If `[/Event/Details/]` is found, process it\n  const linkPart = linkMatch[0]; // Extract matched part\n  extractedURL = `https://bid.702auctions.com${linkPart.slice(1, -1)}?ViewStyle=list&StatusFilter=active_only&SortFilterOptions=3`;\n\n  // Remove the link part from the title\n  title = auctionLink.replace(linkPart, '').trim();\n}\n\n// Add the results to the result object\nresult.title = title.trim();\nresult.links = extractedURL;\nresult.ending = item.json.ending;\nresult.image = item.json.image;\n\n// Return the result object\nreturn result;\n"
+      },
+      "id": "77a30a43-7c5c-4fd3-ad2d-7bd4e54d82c7",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        624
+      ],
+      "notesInFlow": true,
+      "notes": "get links for each auction"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "auction_link, status, ending, image",
+        "options": {}
+      },
+      "id": "a30d2466-9af6-49eb-bfad-4f2597e18e35",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        720,
+        352
+      ],
+      "notesInFlow": true,
+      "notes": "Split out auctions "
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  // Get today's date\n  const today = new Date();\n  const formattedDate = (`${today.getMonth() + 1}`).padStart(2, '0') + '/' + \n                        (`${today.getDate()}`).padStart(2, '0') + '/' + \n                        today.getFullYear();\n  \nconst subject = $('OpenAI').all();\n  \n  return {\n    json: {\n      type: 'regular',\n      recipients: {\n        list_id: '0d7e620866'  // Replace with your audience list ID\n      },\n      settings: {\n        subject_line: $('OpenAI').all()[0].json.message.content.subject_line, \n        title: `${formattedDate} Daily Trending`, // Internal title for the campaign\n        from_name: '702 Auctions',  // Replace with your sender name\n        reply_to: 'no-reply@702auctions.com',  // Replace with your reply-to email\n      },\n      content: {\n        html: item.json.html\n      }\n    }\n  };\n});"
+      },
+      "id": "a8960390-1165-4f7e-8dd0-b102a1cf2fe2",
+      "name": "Code3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        912
+      ],
+      "notesInFlow": true,
+      "notes": "Format for upload to Mailchimp"
+    },
+    {
+      "parameters": {
+        "url": "https://bid.702auctions.com",
+        "options": {}
+      },
+      "id": "ff0931a7-9762-42cc-a769-336f9f6106eb",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        288,
+        352
+      ],
+      "notesInFlow": true,
+      "notes": "Get bid homepage content"
+    },
+    {
+      "parameters": {
+        "content": "Individual auction process\n",
+        "height": 189.8718547870414,
+        "width": 813.454098445494,
+        "color": 5
+      },
+      "id": "ee611e77-bc9a-49a1-8cfb-1c5aaf8fa611",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        256,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Get all auctions from homepage",
+        "height": 199.8477531896319,
+        "width": 821.9477540866153,
+        "color": 5
+      },
+      "id": "cda07e33-1b1f-4fc2-bd0e-7ca498018e20",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Send to Mailchimp",
+        "height": 201.06137854332349,
+        "width": 824.6770964590952,
+        "color": 5
+      },
+      "id": "cb2d8152-937e-41ee-b007-547437275a26",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "auction_link",
+              "cssSelector": ".event-row__title",
+              "returnArray": true
+            },
+            {
+              "key": "status",
+              "cssSelector": ".event-row__details",
+              "returnArray": true
+            },
+            {
+              "key": "ending",
+              "cssSelector": "=span[data-action-time]",
+              "returnValue": "attribute",
+              "attribute": "data-action-time",
+              "returnArray": true
+            },
+            {
+              "key": "image",
+              "cssSelector": ".event-row__img img",
+              "returnValue": "attribute",
+              "attribute": "src",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a6a5c5ba-0df7-4c2e-89c3-2bfcf2b747c0",
+      "name": "HTML",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        352
+      ],
+      "notesInFlow": true,
+      "notes": "Extract auctions listed"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "7aaa86fa-18d1-4d99-b301-4c1966e98c0a",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "Bidding Open",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "253e8b37-ede9-4f77-9546-ecc3c10fb8b0",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        944,
+        352
+      ],
+      "notesInFlow": true,
+      "notes": "Find active auctions only"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appvGghQk3BqGtuRA",
+          "mode": "list",
+          "cachedResultName": "Mailchimp Sent Emails",
+          "cachedResultUrl": "https://airtable.com/appvGghQk3BqGtuRA"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleaM51G9Mk9sUrU",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appvGghQk3BqGtuRA/tbleaM51G9Mk9sUrU"
+        },
+        "options": {
+          "fields": [
+            "Subject"
+          ]
+        }
+      },
+      "id": "0bbbf87d-21c7-45db-ab67-7266083e950a",
+      "name": "Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        912
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "YOUR_AIRTABLE_CREDENTIAL_ID",
+          "name": "Airtable account"
+        }
+      },
+      "notes": "Get previous subject lines "
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Subject",
+              "renameField": true,
+              "outputFieldName": "used_subjects"
+            }
+          ]
+        },
+        "options": {
+          "mergeLists": true
+        }
+      },
+      "id": "14358d8c-9034-4faa-a900-6bc2bb90c3a2",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        400,
+        912
+      ],
+      "notesInFlow": true,
+      "notes": "Combine previous subjects into a list"
+    },
+    {
+      "parameters": {
+        "content": "Format for Mailchimp",
+        "height": 206.57175393561522,
+        "width": 1024.1676405915803,
+        "color": 5
+      },
+      "id": "6afc9fc5-fbdd-4ecd-836a-c82ff61e77c4",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        848
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://us14.api.mailchimp.com/3.0/campaigns/{{ $json.id }}/content",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_MAILCHIMP_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Code3').item.json.content }}",
+        "options": {}
+      },
+      "id": "36007313-9f88-4dc3-b277-472650d7492a",
+      "name": "HTTP Request3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        1168
+      ],
+      "notesInFlow": true,
+      "notes": "Send html body"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://us14.api.mailchimp.com/3.0/campaigns/{{ $('HTTP Request2').item.json.id }}/actions/send",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_MAILCHIMP_API_KEY"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "226e7325-2e0b-4c96-80e4-9280b9540fd7",
+      "name": "HTTP Request4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        1168
+      ],
+      "notesInFlow": true,
+      "notes": "Send Out Email"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appvGghQk3BqGtuRA",
+          "mode": "list",
+          "cachedResultName": "Mailchimp Sent Emails",
+          "cachedResultUrl": "https://airtable.com/appvGghQk3BqGtuRA"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleaM51G9Mk9sUrU",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appvGghQk3BqGtuRA/tbleaM51G9Mk9sUrU"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Subject": "={{ $('HTTP Request2').item.json.settings.subject_line }}",
+            "Title (Internal)": "={{ $('HTTP Request2').item.json.settings.title }}",
+            "Campaign ID": "={{ $('HTTP Request2').item.json.id }}",
+            "Audience List Name": "={{ $('HTTP Request2').item.json.recipients.list_name }}",
+            "Recipient Send Count": "={{ $('HTTP Request2').item.json.recipients.recipient_count }}",
+            "Google Analytics": "={{ $('HTTP Request2').item.json.tracking.google_analytics }}",
+            "HTML": "={{ $('Code3').item.json.content.html }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title (Internal)",
+              "displayName": "Title (Internal)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Campaign ID",
+              "displayName": "Campaign ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Audience List Name",
+              "displayName": "Audience List Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Recipient Send Count",
+              "displayName": "Recipient Send Count",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Google Analytics",
+              "displayName": "Google Analytics",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "HTML",
+              "displayName": "HTML",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "aa61efb5-8430-4fb4-96cf-6dc246047ac5",
+      "name": "Airtable1",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        960,
+        1168
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "YOUR_AIRTABLE_CREDENTIAL_ID",
+          "name": "Airtable account"
+        }
+      },
+      "notes": "Record in Airtable"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a specialized AI assistant for generating email marketing subject lines. Please create a subject line for daily auction items ending today that will engage our audience and drive opens. The subject line should be under 50 characters, include one emoji, and convey urgency and great value. Your response should be a single JSON object following the format shown above.\n",
+              "role": "system"
+            },
+            {
+              "content": "=## Purpose\nGenerate email subject lines for marketing campaigns, optimized for engagement and following best practices.\n\n## Requirements\n* Create subject lines under 50 characters\n* Include exactly one emoji in each subject line\n* Convey urgency or exclusivity \n* Avoid common spam trigger words\n* Return results in specific JSON format\n\n## Output Format\nThe response must be a single valid JSON object with this exact structure, without any additional nesting:\n\n```json\n{\n  \"subject_line\": \"Bid Now: Hot Items Trending Today! 🔥\",\n  \"character_count\": 35,\n  \"urgency_level\": \"High\"\n}\n```\n\nNote: Do not include nested \"role\" or \"content\" fields. The output should be a flat JSON object with only these three fields.\n\n## Constraints\n* No additional fields, arrays, or nested objects allowed\n* Subject line must be unique and not present in: `[{{ $json.used_subjects }}]`\n"
+            },
+            {
+              "content": "{\n  \"role\": \"assistant\",\n  \"content\": {\n    \"subject_line\": \"Bid Now: Hot Items Trending Today!\",\n    \"character_count\": 35,\n    \"urgency_level\": \"High\"\n  }\n}",
+              "role": "assistant"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "id": "28fa2f93-8804-44ae-a916-22f32b3b1de2",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.4,
+      "position": [
+        544,
+        912
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "OpenAi account"
+        }
+      },
+      "notes": "Create unique subject "
+    }
+  ],
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "timestamp": "2025-01-25T16:00:00.009-08:00",
+          "Readable date": "January 25th 2025, 4:00:00 pm",
+          "Readable time": "4:00:00 pm",
+          "Day of week": "Saturday",
+          "Year": "2025",
+          "Month": "January",
+          "Day of month": "25",
+          "Hour": "16",
+          "Minute": "00",
+          "Second": "00",
+          "Timezone": "America/Los_Angeles (UTC-08:00)"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML1": {
+      "main": [
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "HTML1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Los_Angeles",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "J1qFqsgA7tV1xDIN"
+  },
+  "versionId": "8fab6a29-1adc-458a-9156-26c8517d27d6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fb506b66f33d08178d570aa45926e2a554bca1b2491f86ceeffb6e36f1fc02fd"
+  },
+  "id": "YOUR_WORKFLOW_ID",
+  "tags": []
+}

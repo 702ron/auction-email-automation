@@ -1,0 +1,20 @@
+{
+  "send_time_cron": "0 15 * * 1-6",
+  "sections": [
+    {
+      "name": "featured",
+      "count": 6
+    }
+  ],
+  "utm": {
+    "source": "newsletter",
+    "medium": "email",
+    "campaign": "daily-merch"
+  },
+  "esp": {
+    "provider": "mailchimp",
+    "list_id": "LIST_ID_ENV_OR_SECRET",
+    "from_name": "Your Brand",
+    "from_email": "no-reply@yourbrand.example"
+  }
+}

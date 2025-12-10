@@ -1,0 +1,26 @@
+<!-- templates/v1.mjml -->
+<mjml>
+  <mj-head>
+    <mj-title>Daily Featured Items</mj-title>
+    <mj-attributes><mj-all font-family="Inter, Arial, sans-serif" /></mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f6f9fc">
+    <mj-section><mj-column>
+      <mj-text font-size="20px" font-weight="700">Today’s Featured Items</mj-text>
+      <mj-text font-size="14px">Hand-picked trending products.</mj-text>
+    </mj-column></mj-section>
+    {{#each items}}
+    <mj-section background-color="#ffffff">
+      <mj-column width="30%"><mj-image padding="10px" src="{{imageUrl}}" alt="{{title}}" /></mj-column>
+      <mj-column width="70%">
+        <mj-text font-size="16px" font-weight="600">{{title}}</mj-text>
+        <mj-text font-size="14px">Price: ${{price}} {{#if msrp}}<span style="color:#64748b;">(MSRP ${{msrp}})</span>{{/if}}</mj-text>
+        <mj-button href="{{url}}" background-color="#111827">View Item</mj-button>
+      </mj-column>
+    </mj-section>
+    {{/each}}
+    <mj-section><mj-column>
+      <mj-text font-size="12px" color="#64748b">You are receiving this email because you subscribed to updates. <a href="{{unsubscribeUrl}}">Unsubscribe</a>.</mj-text>
+    </mj-column></mj-section>
+  </mj-body>
+</mjml>

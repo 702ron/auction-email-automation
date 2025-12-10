@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+*.env
+
+# Original workflow with secrets
+daily Email Builder.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Node modules (if using MJML locally)
+node_modules/
+
+# Output files
+/out/

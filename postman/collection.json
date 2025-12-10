@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Daily Merch Email \u2014 Automation",
+    "_postman_id": "demo-email-collection",
+    "description": "Dry-run and send endpoints for the email automation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dry Run \u2014 Build Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{BEARER_TOKEN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{WEBHOOK_URL}}/dry-run",
+          "host": [
+            "{{WEBHOOK_URL}}"
+          ],
+          "path": [
+            "dry-run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"title\": \"Retro Game Console\",\n      \"imageUrl\": \"https://picsum.photos/seed/retro/600/400\",\n      \"url\": \"https://example.com/p/retro\",\n      \"price\": 99.99\n    },\n    {\n      \"title\": \"Mid\\u2011Century Desk\",\n      \"imageUrl\": \"https://picsum.photos/seed/desk/600/400\",\n      \"url\": \"https://example.com/p/desk\",\n      \"price\": 249.0\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Send Campaign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{BEARER_TOKEN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{WEBHOOK_URL}}/send",
+          "host": [
+            "{{WEBHOOK_URL}}"
+          ],
+          "path": [
+            "send"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": []\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "WEBHOOK_URL",
+      "value": "https://YOUR_N8N_HOST/webhook/ID"
+    },
+    {
+      "key": "BEARER_TOKEN",
+      "value": "your-demo-token"
+    }
+  ]
+}
